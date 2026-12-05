@@ -1,0 +1,17 @@
+[project]
+name = "scalesbot"
+version = "0.2.0"
+description = "A Discord moderation and community utility bot."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aiofiles>=25.1.0",
+    "aiohttp>=3.14.5",
+    "colorama>=0.4.6",
+    "discord>=2.3.2",
+    "psutil>=7.2.2",
+    "pyright>=1.1.414",
+    "python-dotenv>=1.2.4",
+    "pytz>=2026.6",
+    "requests>=2.34.2",
+]
