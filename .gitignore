@@ -8,3 +8,4 @@ __pycache__/
 env/
 venv/
 .ruff_cache/bot_errors.log
+bot_errors.log
