@@ -1,10 +1,11 @@
-import discord
 import json
-import aiofiles
 import os
 import re
+from datetime import UTC, datetime, timedelta
+
+import aiofiles
+import discord
 from discord.ext import commands, tasks
-from datetime import datetime, timedelta, timezone
 
 WARN_FILE = "data/warns.json"
 LOG_FILE = "data/modlogs.json"
@@ -61,7 +62,7 @@ class Helpers(commands.Cog):
         """Runs every 24 hours to remove warnings older than 30 days."""
         print("[AutoWarnDel] Running daily cleanup task...")
 
-        month_ago = datetime.now(timezone.utc) - timedelta(days=30)
+        month_ago = datetime.now(UTC) - timedelta(days=30)
         removed_count = 0
 
         for guild_id, members in list(self.warnings.items()):
@@ -86,7 +87,7 @@ class Helpers(commands.Cog):
 
                         warn_time = datetime.fromisoformat(raw_time)
                         if warn_time.tzinfo is None:
-                            warn_time = warn_time.replace(tzinfo=timezone.utc)
+                            warn_time = warn_time.replace(tzinfo=UTC)
 
                         if warn_time > month_ago:
                             valid_warns.append(warn)
